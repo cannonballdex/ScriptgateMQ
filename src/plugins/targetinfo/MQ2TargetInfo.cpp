@@ -16,9 +16,11 @@
 // 2.1 Added enums for menu and go to menu item
 // 2.2 Added fix from dannuic/knightly to stop clearing target when using hotbuttons.
 // 2.3 Added a fix for stopping movement by Freezerburn26
+// 2.4 PH button clicks are caught in the target window's WndNotification
 
 // TODO: Update for zone checking since the info is in the file (requires switching storage or map key)
 #include <mq/Plugin.h>
+#include "eqlib/WindowOverride.h"
 #include "resource.h"
 
 #include <map>
@@ -26,7 +28,7 @@
 #include <string>
 
 PreSetup("MQ2TargetInfo");
-PLUGIN_VERSION(2.3);
+PLUGIN_VERSION(2.4);
 
 enum class eINIOptions
 {
@@ -112,26 +114,31 @@ bool GetPhMap(SPAWNINFO* pSpawn, PHInfo* pinf)
 	return false;
 }
 
-class MyCTargetWnd
+void OpenPHLink()
+{
+	if (pTarget)
+	{
+		PHInfo pinf;
+		if (GetPhMap((SPAWNINFO*)pTarget, &pinf))
+		{
+			ShellExecute(nullptr, "open", pinf.Link.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+		}
+	}
+}
+
+// The PH button is a child of the target window, so its clicks arrive here.
+class CTargetWndOverride : public WindowOverride<CTargetWndOverride, CTargetWnd>
 {
 public:
-	// we can safely use this as its always called when a user leftclicks the target window.
-	// also the upside here is that we dont collide with the trade with target detour in mq2windows...
-	DETOUR_TRAMPOLINE_DEF(void, HandleBuffRemoveRequest_Tramp, (CXWnd*))
-	void HandleBuffRemoveRequest_Detour(CXWnd* pWnd)
+	virtual int WndNotification(CXWnd* sender, uint32_t message, void* data) override
 	{
-		if (PHButton && pWnd == PHButton)
+		if (message == XWM_LCLICK && PHButton && sender == PHButton)
 		{
-			if (pTarget)
-			{
-				PHInfo pinf;
-				if (GetPhMap((SPAWNINFO*)pTarget, &pinf))
-				{
-					ShellExecute(nullptr, "open", pinf.Link.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-				}
-			}
+			OpenPHLink();
+			return 0;
 		}
-		HandleBuffRemoveRequest_Tramp(pWnd);
+
+		return Super::WndNotification(sender, message, data);
 	}
 };
 
@@ -268,6 +275,11 @@ void CleanUp()
 
 	if (pTargetWnd)
 	{
+		if (CTargetWndOverride::IsHooked())
+		{
+			CTargetWndOverride::RemoveHooks(pTargetWnd);
+		}
+
 		if (orgTargetWindStyle)
 		{
 			pTargetWnd->SetWindowStyle(orgTargetWindStyle);
@@ -638,6 +650,10 @@ void Initialize()
 		{
 			WriteChatf("MQ2TargetInfo has failed to initialize, try toggling the plugin.");
 		}
+		else if (!CTargetWndOverride::IsHooked())
+		{
+			CTargetWndOverride::InstallHooks(pTargetWnd);
+		}
 		Initialized = true;
 	}
 }
@@ -754,15 +770,12 @@ PLUGIN_API void InitializePlugin()
 	}
 
 	LoadPHs(curFilepath.string().data());
-
-	EzDetour(CTargetWnd__HandleBuffRemoveRequest, &MyCTargetWnd::HandleBuffRemoveRequest_Detour, &MyCTargetWnd::HandleBuffRemoveRequest_Tramp);
 }
 
 PLUGIN_API void ShutdownPlugin()
 {
 	CleanUp();
 	RemoveCommand("/targetinfo");
-	RemoveDetour(CTargetWnd__HandleBuffRemoveRequest);
 }
 
 PLUGIN_API void OnCleanUI()

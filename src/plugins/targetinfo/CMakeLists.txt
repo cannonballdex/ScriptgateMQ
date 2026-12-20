@@ -27,6 +27,15 @@ set(MQ2TargetInfo_OTHERFILES
 source_group("Resource Files" FILES ${MQ2TargetInfo_OTHERFILES})
 
 # ---------------------------------------------------------------------
+# Assembly files
+# ---------------------------------------------------------------------
+set(MQ2TargetInfo_ASSEMBLY
+    "AssemblyFunctions.asm"
+)
+
+source_groups("Assembly Files" ${MQ2TargetInfo_ASSEMBLY})
+
+# ---------------------------------------------------------------------
 # Source files
 # ---------------------------------------------------------------------
 set(MQ2TargetInfo_SOURCES
@@ -41,6 +50,7 @@ source_groups("Source Files" ${MQ2TargetInfo_SOURCES})
 add_library(MQ2TargetInfo SHARED
     ${MQ2TargetInfo_HEADERS}
     ${MQ2TargetInfo_OTHERFILES}
+    ${MQ2TargetInfo_ASSEMBLY}
     ${MQ2TargetInfo_SOURCES}
 )
 
@@ -50,6 +60,11 @@ set_target_properties(MQ2TargetInfo PROPERTIES FOLDER "core/plugins")
 # Apply props file configurations
 # ---------------------------------------------------------------------
 target_Plugin_props(MQ2TargetInfo)
+
+# ---------------------------------------------------------------------
+# Add NASM tool to ASM files
+# ---------------------------------------------------------------------
+add_nasm_sources(${MQ2TargetInfo_ASSEMBLY})
 
 # ---------------------------------------------------------------------
 # Project dependencies
