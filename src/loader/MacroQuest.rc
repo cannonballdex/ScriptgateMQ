@@ -67,16 +67,16 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "Comments", "MacroQuest Launcher"
-            VALUE "CompanyName", "MacroQuest Open Source Project"
-            VALUE "FileDescription", "MacroQuest - Application"
+            VALUE "Comments", "Scriptgate MQ launcher, based on MacroQuest (GPL v2)"
+            VALUE "CompanyName", "planeofscripts.com"
+            VALUE "FileDescription", "Scriptgate MQ"
             VALUE "FileVersion", "3.0.0.0"
-            VALUE "InternalName", "MacroQuest"
-            VALUE "LegalCopyright", "Copyright (C) 2002-2024"
+            VALUE "InternalName", "Scriptgate MQ"
+            VALUE "LegalCopyright", "Copyright (C) 2002-present MacroQuest Authors; GPL v2"
             VALUE "OriginalFilename", "MacroQuest.exe"
-            VALUE "ProductName", "MacroQuest"
+            VALUE "ProductName", "Scriptgate MQ"
             VALUE "ProductVersion", "3.0.0.0"
-            VALUE "Publisher", "MacroQuest"
+            VALUE "Publisher", "Scriptgate MQ"
         END
     END
     BLOCK "VarFileInfo"

@@ -646,7 +646,7 @@ bool InitializeDirectory(std::string& strPathToInit,
 	}
 
 	const std::string strTemp = "Could not find or create " + iniKey + " path: " + strPathToInit;
-	MessageBox(nullptr, strTemp.c_str(), "MacroQuest", MB_OK);
+	MessageBox(nullptr, strTemp.c_str(), "Scriptgate MQ", MB_OK);
 	return false;
 }
 
@@ -1178,11 +1178,14 @@ void ShowMacroQuestInfo()
 {
 	ImGui::Spacing();
 	if (mq::imgui::LargeTextFont != nullptr) ImGui::PushFont(mq::imgui::LargeTextFont);
-	ImGui::Text("MacroQuest Useful Links");
+	ImGui::Text("Useful Links");
 	if (mq::imgui::LargeTextFont != nullptr) ImGui::PopFont();
 	ImGui::Separator();
 	ImGui::Spacing();
 
+	ImGui::Bullet(); DrawTextLink("Plane of Scripts (Scriptgate MQ home)", "https://planeofscripts.com");
+	ImGui::Spacing();
+	ImGui::TextUnformatted("Scriptgate MQ is based on MacroQuest:");
 	ImGui::Bullet(); DrawTextLink("MacroQuest Website", "https://macroquest.org");
 	ImGui::Bullet(); DrawTextLink("MacroQuest Documentation", "https://docs.macroquest.org/");
 	ImGui::Bullet(); DrawTextLink("MacroQuest on GitHub", "https://github.com/macroquest/macroquest");
@@ -1931,9 +1934,9 @@ static void ProcessRedfetchStatus(const RedfetchStatus& status, const std::strin
 					currentKeys.insert("installed:pending_restart");
 
 				firstLine = status.pendingRestartVersion.empty()
-					? "A new MacroQuest is ready"
-					: fmt::format("MacroQuest updated to {}", status.pendingRestartVersion);
-				secondLine = "Exit and restart Very Vanilla MQ at your leisure.";
+					? "A new Scriptgate MQ build is ready"
+					: fmt::format("Scriptgate MQ updated to {}", status.pendingRestartVersion);
+				secondLine = "Exit and restart Scriptgate MQ at your leisure.";
 			}
 			else if (!status.installed.empty())
 			{
@@ -2317,7 +2320,9 @@ void InitializeVersionInfo()
 	ServerType = mq::GetBuildTargetName(
 		static_cast<mq::BuildTarget>(*reinterpret_cast<int*>(GetProcAddress(hModule.get(), "gBuild"))));
 
-	fmt::format_to(NID.szTip, "{}{} [{} ({})]\0", gszWinName, s_isElevated ? " (Elevated)" : "", szVersion, ServerType);
+	// The window name doubles as the single-instance lookup key, so only the displayed text changes.
+	const char* trayName = strcmp(gszWinName, "MacroQuest") == 0 ? "Scriptgate MQ" : gszWinName;
+	fmt::format_to(NID.szTip, "{}{} [{} ({})]\0", trayName, s_isElevated ? " (Elevated)" : "", szVersion, ServerType);
 	SPDLOG_INFO("Build: {0}", NID.szTip);
 
 	mq::to_lower(ServerType);
@@ -2838,8 +2843,9 @@ int WINAPI CALLBACK WinMain(
 		}
 	}
 
-	WinToast::instance()->setAppName(L"MacroQuest");
-	WinToast::instance()->setAppUserModelId(L"MacroQuest.MacroQuest");
+	WinToast::instance()->setAppName(L"Scriptgate MQ");
+	// Own notification ID: sharing "MacroQuest.MacroQuest" with an installed MacroQuest made Windows show its name and icon.
+	WinToast::instance()->setAppUserModelId(L"Scriptgate.Scriptgate");
 	if (!WinToast::instance()->initialize())
 	{
 		SPDLOG_WARN("System does not support windows notifications");

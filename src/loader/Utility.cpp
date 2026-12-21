@@ -59,13 +59,13 @@ std::string GetVersionStringRemote(const std::string& versionURL)
 void ShowWarningBlocking(const std::string& Message)
 {
 	SPDLOG_WARN(Message);
-	MessageBox(nullptr, Message.c_str(), "MacroQuest", MB_OK | MB_ICONWARNING);
+	MessageBox(nullptr, Message.c_str(), "Scriptgate MQ", MB_OK | MB_ICONWARNING);
 }
 
 void ShowErrorBlocking(const std::string& Message)
 {
 	SPDLOG_ERROR(Message);
-	MessageBox(nullptr, Message.c_str(), "MacroQuest", MB_OK | MB_ICONERROR);
+	MessageBox(nullptr, Message.c_str(), "Scriptgate MQ", MB_OK | MB_ICONERROR);
 }
 
 void ThreadedMessage(const std::string& Message, int MessageType)
@@ -73,7 +73,7 @@ void ThreadedMessage(const std::string& Message, int MessageType)
 	std::thread message([messagebox_message = Message, messagebox_type = MessageType]()
 	{
 		SPDLOG_DEBUG("Message Box thread started: " + messagebox_message);
-		MessageBox(nullptr, messagebox_message.c_str(), "MacroQuest", messagebox_type);
+		MessageBox(nullptr, messagebox_message.c_str(), "Scriptgate MQ", messagebox_type);
 		SPDLOG_DEBUG("Message Box thread finished: " + messagebox_message);
 	});
 
