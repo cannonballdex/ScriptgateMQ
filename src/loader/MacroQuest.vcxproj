@@ -127,6 +127,7 @@
     <ClCompile Include="MacroQuest.cpp" />
     <ClCompile Include="PostOffice.cpp" />
     <ClCompile Include="PostOfficeImGui.cpp" />
+    <ClCompile Include="PluginInstallerImGui.cpp" />
     <ClCompile Include="ProcessList.cpp" />
     <ClCompile Include="ProcessMonitor.cpp" />
     <ClCompile Include="RemoteOps.cpp" />

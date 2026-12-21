@@ -137,6 +137,7 @@ FARPROC WINAPI GetRemoteProcAddress(HANDLE hProcess, HMODULE hModule, LPCSTR lpP
 std::string GetLocalPlayer(DWORD pid);
 
 // AutoLogin
+void OpenPluginInstaller();
 void InitializeAutoLogin();
 void ShutdownAutoLogin();
 void AutoLoginRemoveProcess(uint32_t process_id);

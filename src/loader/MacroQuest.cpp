@@ -1502,6 +1502,9 @@ static void LaunchRedfetch(bool isUpdate = false)
 
 void ShowPlaneOfScriptsMenu()
 {
+	if (ImGui::MenuItem("Install or Update Plugins"))
+		OpenPluginInstaller();
+	ImGui::Separator();
 	if (ImGui::MenuItem("PlaneOfScripts.com"))
 		ShellExecuteA(nullptr, "open", "https://planeofscripts.com", nullptr, nullptr, SW_SHOW);
 	if (ImGui::MenuItem("Download Latest Scriptgate MQ"))
