@@ -22,6 +22,11 @@
 .PARAMETER Server    Server name to check for (case-insensitive). Optional.
 .PARAMETER ServerAllow  Game-data phrases that start with the server name and are fine (e.g. a zone name).
                      Each must start with the -Server text.
+.PARAMETER SkipRepos Plugin repos left out of the player's plugin list because the zip already has them.
+                     Default MQ2Dan.
+.PARAMETER RepoUrl   Public repository players download the source from.
+.PARAMETER MirrorUrl Backup copies of the plugin repositories, used when an author's repository is gone.
+                     {repo} is replaced with the repository name.
 .PARAMETER ServerAllowIn  Files (paths inside the zip) where the server name is only game data, such as the
                      built-in server list in eqlib.dll or the zone list. Look at the matches before adding one.
 
@@ -38,7 +43,10 @@ param(
     [string]$NamesFile,
     [string]$Server,
     [string[]]$ServerAllow,
-    [string[]]$ServerAllowIn
+    [string[]]$ServerAllowIn,
+    [string[]]$SkipRepos = @('MQ2Dan'),
+    [string]$RepoUrl = 'https://github.com/cannonballdex/ScriptgateMQ.git',
+    [string]$MirrorUrl = 'https://github.com/cannonballdex/{repo}.git'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -47,6 +55,7 @@ $Extra         = @($Extra | ForEach-Object { $_ -split ',' } | ForEach-Object { 
 $ServerAllow   = @($ServerAllow | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $Leave         = @($Leave | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $ServerAllowIn = @($ServerAllowIn | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$SkipRepos     = @($SkipRepos | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 function Say([string]$m, [string]$c = 'Gray') { Write-Host $m -ForegroundColor $c }
 function Fail([string]$m) { Say ''; Say "STOPPED: $m" 'Yellow'; exit 1 }
 
@@ -72,6 +81,26 @@ foreach ($f in Get-ChildItem $bin -Recurse -File -Force) {
     if ($top -eq 'plugins' -and $f.Extension -eq '.dll' -and ($f.BaseName.ToLower() -notin $allowed)) { Say "  left out (not allowed): $rel" 'DarkGray'; continue }
     $files += [pscustomobject]@{ Rel = $rel; Full = $f.FullName; Size = $f.Length }
 }
+# ---- plugin installer: script, plugin list and the source commit it builds against ----------------
+# The zip's binaries must come from a commit that is on GitHub, or players can't build matching plugins.
+$commit = (& git -C $Repo rev-parse HEAD).Trim()
+if (& git -C $Repo status --porcelain --untracked-files=no) { Fail "$Repo has uncommitted changes; the zip must match a commit on GitHub." }
+& git -C $Repo fetch -q origin
+if (-not (& git -C $Repo branch -r --contains $commit)) { Fail "Commit $commit is not on GitHub yet; push it first." }
+$stage = Join-Path $OutDir 'stage'
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+$null = New-Item -ItemType Directory -Force (Join-Path $stage 'tools')
+Set-Content -Path (Join-Path $stage 'scriptgate-version.txt') -Encoding ascii -Value @("version=$Version", "commit=$commit", "repo=$RepoUrl", "mirror=$MirrorUrl")
+$pluginList = @(Get-Content (Join-Path $Repo 'tools\custom\plugin-commits.txt') |
+    Where-Object { $n = ($_ -split '\s*\|\s*')[0].Trim(); $_ -match '^\s*#' -or $n -notin $SkipRepos })
+Set-Content -Path (Join-Path $stage 'tools\plugin-commits.txt') -Value $pluginList -Encoding UTF8
+foreach ($g in @(@{ Rel = 'scriptgate-version.txt'; Full = Join-Path $stage 'scriptgate-version.txt' },
+                 @{ Rel = 'tools\plugin-commits.txt'; Full = Join-Path $stage 'tools\plugin-commits.txt' },
+                 @{ Rel = 'tools\Install-Plugins.ps1'; Full = Join-Path $Repo 'tools\player\Install-Plugins.ps1' },
+                 @{ Rel = 'Install-Plugins.cmd'; Full = Join-Path $Repo 'tools\player\Install-Plugins.cmd' })) {
+    $files += [pscustomobject]@{ Rel = $g.Rel; Full = $g.Full; Size = (Get-Item $g.Full).Length }
+}
+
 Say ("{0} files, {1:N1} MB before compression" -f $files.Count, (($files | Measure-Object Size -Sum).Sum / 1MB)) 'Cyan'
 
 # ---- privacy check on every file ---------------------------------------------------------------
