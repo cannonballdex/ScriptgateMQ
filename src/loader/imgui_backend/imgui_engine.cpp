@@ -76,7 +76,8 @@ static void ConfigureViewportWindow(HWND hwnd)
 	{
 		PROPVARIANT pv;
 
-		if (SUCCEEDED(::InitPropVariantFromString(L"MacroQuest.MacroQuest.LauncherWindow", &pv)))
+		// Own taskbar ID: sharing MacroQuest's made Windows group the window with an installed MacroQuest and show its icon.
+		if (SUCCEEDED(::InitPropVariantFromString(L"Scriptgate.Scriptgate.LauncherWindow", &pv)))
 		{
 			store->SetValue(kAppUserModelID, pv);
 			::PropVariantClear(&pv);

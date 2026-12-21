@@ -1500,48 +1500,14 @@ static void LaunchRedfetch(bool isUpdate = false)
 		args.empty() ? nullptr : args.c_str(), nullptr, SW_SHOW);
 }
 
-void ShowRedGuidesMenu()
+void ShowPlaneOfScriptsMenu()
 {
-	if (ImGui::MenuItem("Update with redfetch"))
-		LaunchRedfetch(true);
-
-	ImGui::Separator();
-
-	if (ImGui::MenuItem("RedGuides.com"))
-		ShellExecuteA(nullptr, "open", "https://www.redguides.com", nullptr, nullptr, SW_SHOW);
-	if (ImGui::MenuItem("RG Docs"))
-		ShellExecuteA(nullptr, "open", "https://www.redguides.com/docs/", nullptr, nullptr, SW_SHOW);
-	if (ImGui::MenuItem("New User Setup"))
-		ShellExecuteA(nullptr, "open", "https://www.redguides.com/community/threads/redguides-nfo.95805/", nullptr, nullptr, SW_SHOW);
-	if (ImGui::MenuItem("Discord"))
-		ShellExecuteA(nullptr, "open", "https://chat.redguides.com", nullptr, nullptr, SW_SHOW);
-
-	ImGui::Separator();
-
-	if (ImGui::BeginMenu("KissAssist"))
-	{
-		if (ImGui::MenuItem("Kiss Docs"))
-			ShellExecuteA(nullptr, "open", "https://www.redguides.com/docs/projects/kissassist/", nullptr, nullptr, SW_SHOW);
-		if (ImGui::MenuItem("Kiss Ini Library"))
-			ShellExecuteA(nullptr, "open", "https://www.redguides.com/community/resources/categories/kissassist-ini-library.18/", nullptr, nullptr, SW_SHOW);
-		if (ImGui::MenuItem("Kiss Support"))
-			ShellExecuteA(nullptr, "open", "https://www.redguides.com/community/forums/kissassist-support.125/", nullptr, nullptr, SW_SHOW);
-
-		ImGui::EndMenu();
-	}
-
-	if (ImGui::BeginMenu("CWTN Class Plugins"))
-	{
-		if (ImGui::MenuItem("CWTN Info"))
-			ShellExecuteA(nullptr, "open", "https://www.redguides.com/community/threads/getting-started-with-cwtn-plugins-movement-ui-window-clickies-pulling-etc-check-here-first.76746/", nullptr, nullptr, SW_SHOW);
-		if (ImGui::MenuItem("CWTN Forums"))
-			ShellExecuteA(nullptr, "open", "https://www.redguides.com/community/forums/cwtn-plugins.163/", nullptr, nullptr, SW_SHOW);
-
-		ImGui::EndMenu();
-	}
-
-	if (ImGui::MenuItem("RGMercs Forum"))
-		ShellExecuteA(nullptr, "open", "https://www.redguides.com/community/forums/rgmercs-lua.196/", nullptr, nullptr, SW_SHOW);
+	if (ImGui::MenuItem("PlaneOfScripts.com"))
+		ShellExecuteA(nullptr, "open", "https://planeofscripts.com", nullptr, nullptr, SW_SHOW);
+	if (ImGui::MenuItem("Download Latest Scriptgate MQ"))
+		ShellExecuteA(nullptr, "open", "https://github.com/cannonballdex/ScriptgateMQ/releases/latest", nullptr, nullptr, SW_SHOW);
+	if (ImGui::MenuItem("Scriptgate MQ Source"))
+		ShellExecuteA(nullptr, "open", "https://github.com/cannonballdex/ScriptgateMQ", nullptr, nullptr, SW_SHOW);
 }
 
 struct RedfetchUpdateItem
@@ -2961,7 +2927,7 @@ int WINAPI CALLBACK WinMain(
 		CheckAppCompat();
 
 	// RedGuides menu
-	LauncherImGui::AddContextGroup("RedGuides", ShowRedGuidesMenu);
+	LauncherImGui::AddContextGroup("Plane of Scripts", ShowPlaneOfScriptsMenu);
 
 	// EQBC menu
 	LauncherImGui::AddContextGroup("EQBC", ShowEQBCMenu);
