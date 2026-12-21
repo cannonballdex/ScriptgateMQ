@@ -1,9 +1,17 @@
-# Open Vanilla
+# Scriptgate MQ
 
-Open Vanilla is a compilation of multi-boxing software for EverQuest, nearly all based on [MacroQuest](https://github.com/macroquest/macroquest) with plugins and effort from the [RedGuides community](https://www.redguides.com). 
+Scriptgate MQ is a MacroQuest build for the **EverQuest Live servers**, made for the [Plane of Scripts](https://planeofscripts.com) community.
 
-### Not a gnome? ⚙️
-The supported version [Very Vanilla🍦](https://www.redguides.com/community/) for contributors and subscribers is ready to use immediately. If you're here to tinker, read on!
+> [!WARNING]
+> Using MacroQuest, including this build, on EverQuest servers breaks the EverQuest EULA and can get your account suspended or banned. Use it at your own risk.
+
+## Download
+
+Ready-to-run builds are on the [Releases](../../releases) page. Each release's zip matches the source at its tag.
+
+## License
+
+GPL v2 (see [LICENSE.md](LICENSE.md)). See [Credits](#credits) for what this build is based on.
 
 ## How To Build
 
@@ -14,19 +22,19 @@ The supported version [Very Vanilla🍦](https://www.redguides.com/community/) f
 
 ### Check out the latest source code
 
-Create the checkout. This will create the subfolder **openvanilla** that contains a copy of the project.
+Create the checkout. This will create the subfolder **ScriptgateMQ** that contains a copy of the project.
 
 ```
-git clone https://github.com/RedGuides/openvanilla.git
-cd openvanilla
+git clone https://github.com/cannonballdex/ScriptgateMQ.git
+cd ScriptgateMQ
 ```
 
-Make sure that submodules are initialized. Move (cd) to the newly created **openvanilla** folder before executing this command.  If you have run this step already, you can skip it
+Make sure that submodules are initialized. Move (cd) to the newly created **ScriptgateMQ** folder before executing this command.  If you have run this step already, you can skip it
 ```
 git submodule init
 ```
 
-Update the submodules to the correct version. Ensure you are in the newly created **openvanilla** folder before executing this command.
+Update the submodules to the correct version. Ensure you are in the newly created **ScriptgateMQ** folder before executing this command.
 ```
 git submodule update
 ```
@@ -105,3 +113,7 @@ include     | Public header files that are used for building MacroQuest and plug
 plugins     | This folder is reserved for you to add your own personal plugins.
 src         | The source code for MacroQuest and its core plugins.
 tools       | Source code and additional tools that are used for MacroQuest development, but not part of the main project.
+
+## Credits
+
+Scriptgate MQ is built on [MacroQuest](https://github.com/macroquest/macroquest) and [Open Vanilla](https://github.com/RedGuides/openvanilla), both GPL v2. Each release's plugins are built from the public repositories and commits listed in [tools/custom/plugin-commits.txt](tools/custom/plugin-commits.txt). Scriptgate MQ is not affiliated with or endorsed by the MacroQuest developers, the Open Vanilla authors, Daybreak Game Company or Darkpaw Games.
