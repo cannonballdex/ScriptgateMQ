@@ -57,31 +57,6 @@ git submodule update
 
 At this point, the source should be ready to compile. Proceed to building.
 
-### Building for Test or Emulator
-The only difference between builds is the `eqlib` submodule. The `master` branch pins `eqlib` to **Live**. To build a different client, point `eqlib` at the matching branch before building:
-
-
-For **EverQuest Test**:
-```
-git -C src/eqlib checkout test
-```
-
-For **EverQuest RoF2 (Emulator)**:
-```
-git -C src/eqlib checkout emu-rof2
-```
-
-To go back to **Live**:
-```
-git -C src/eqlib checkout live
-```
-
-> [!IMPORTANT]
-> `git submodule update` will reset `eqlib` back to Live. Re-run your client's command above to fix.
-
-> [!NOTE]
-> RoF2 (Emulator) builds use the `Win32` platform instead of `x64` in the Build Steps below.
-
 ### Build Steps
 
 1. Open the `src\MacroQuest.sln` file.
