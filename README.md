@@ -13,6 +13,8 @@ Ready-to-run builds are on the [Releases](../../releases) page. Each release's z
 
 GPL v2 (see [LICENSE.md](LICENSE.md)). See [Credits](#credits) for what this build is based on.
 
+The GPL covers the source code only. The Scriptgate MQ and Plane of Scripts names and the Scriptgate gate icon are not licensed under the GPL: if you share a modified version, please use a different name and icon.
+
 ## How To Build
 
 ### Prerequisites
