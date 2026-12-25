@@ -1504,6 +1504,8 @@ void ShowPlaneOfScriptsMenu()
 {
 	if (ImGui::MenuItem("Install or Update Plugins"))
 		OpenPluginInstaller();
+	if (ImGui::MenuItem("Download Navigation Meshes"))
+		OpenMeshDownloader();
 	ImGui::Separator();
 	if (ImGui::MenuItem("PlaneOfScripts.com"))
 		ShellExecuteA(nullptr, "open", "https://planeofscripts.com", nullptr, nullptr, SW_SHOW);

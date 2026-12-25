@@ -138,6 +138,7 @@ std::string GetLocalPlayer(DWORD pid);
 
 // AutoLogin
 void OpenPluginInstaller();
+void OpenMeshDownloader();
 void InitializeAutoLogin();
 void ShutdownAutoLogin();
 void AutoLoginRemoveProcess(uint32_t process_id);
