@@ -1506,6 +1506,8 @@ void ShowPlaneOfScriptsMenu()
 		OpenPluginInstaller();
 	if (ImGui::MenuItem("Download Navigation Meshes"))
 		OpenMeshDownloader();
+	if (ImGui::MenuItem("Install or Update Lua Scripts"))
+		OpenScriptUpdater();
 	ImGui::Separator();
 	if (ImGui::MenuItem("PlaneOfScripts.com"))
 		ShellExecuteA(nullptr, "open", "https://planeofscripts.com", nullptr, nullptr, SW_SHOW);

@@ -130,6 +130,9 @@
     <ClCompile Include="PluginInstallerImGui.cpp" />
     <ClCompile Include="MeshDownloader.cpp" />
     <ClCompile Include="MeshDownloaderImGui.cpp" />
+    <ClCompile Include="ScriptUpdater.cpp" />
+    <ClCompile Include="ScriptUpdaterImGui.cpp" />
+    <ClCompile Include="ZipReader.cpp" />
     <ClCompile Include="ProcessList.cpp" />
     <ClCompile Include="ProcessMonitor.cpp" />
     <ClCompile Include="RemoteOps.cpp" />
@@ -148,6 +151,8 @@
     <ClInclude Include="imgui_backend\imgui_impl_win32.h" />
     <ClInclude Include="MacroQuest.h" />
     <ClInclude Include="MeshDownloader.h" />
+    <ClInclude Include="ScriptUpdater.h" />
+    <ClInclude Include="ZipReader.h" />
     <ClInclude Include="PostOffice.h" />
     <ClInclude Include="ProcessMonitor.h" />
     <ClInclude Include="resource.h" />
